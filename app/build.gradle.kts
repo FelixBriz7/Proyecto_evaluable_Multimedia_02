@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId = "com.evaluable.app_tema_1"
-        minSdk = 22
+        minSdk = 23
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
