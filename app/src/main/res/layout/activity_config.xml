@@ -123,7 +123,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@null"
-                    android:popupBackground="#FF2B2F36" />
+                    android:dropDownVerticalOffset="52dp"
+                    android:popupBackground="@drawable/bg_spinner_popup"
+                    android:spinnerMode="dropdown" />
 
                 <ImageView
                     android:layout_width="24dp"
@@ -186,8 +188,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
                 android:layout_marginTop="28dp"
-                android:background="@drawable/bg_boton_guardar"
-                android:drawableStart="@drawable/ic_guardar_plata"
+                android:background="@drawable/bg_boton_guardar_moderno"
+                android:drawableStart="@drawable/ic_check_blanco"
                 android:drawablePadding="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:letterSpacing="0.1"
