@@ -18,6 +18,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.App_Tema_1_Evaluable">
+
         <activity
             android:name=".Config_Activity"
             android:exported="true"
@@ -34,6 +35,14 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".LlamadaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DadosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ChistesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

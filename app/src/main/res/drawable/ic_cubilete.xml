@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:rotation="-12">
+        <!-- Cuerpo del cubilete -->
+        <path
+            android:fillColor="#C0C0C0"
+            android:pathData="M6.5,5h11l-1.7,14.2a1.8,1.8 0 0 1 -1.8,1.6h-4a1.8,1.8 0 0 1 -1.8,-1.6z" />
+        <!-- Boca del cubilete -->
+        <path
+            android:fillColor="#E8E8E8"
+            android:pathData="M5.5,3.2h13a1,1 0 0 1 1,1v1.4a1,1 0 0 1 -1,1h-13a1,1 0 0 1 -1,-1V4.2a1,1 0 0 1 1,-1z" />
+        <!-- Rayas -->
+        <path
+            android:fillColor="#7A7A7A"
+            android:pathData="M8.2,8.6h7.6v1H8.2zM8.6,12h6.8v1H8.6zM9,15.4h6v1H9z" />
+    </group>
+</vector>
