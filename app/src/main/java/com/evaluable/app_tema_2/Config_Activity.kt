@@ -128,8 +128,8 @@ class Config_Activity : AppCompatActivity() {
         /*
         CHECKBOX
 
-        Cada check es un interruptor de si/no (true/false). Recuperamos lo que el usuario dejo
-        guardado. Si no habia nada, por defecto los dejamos todos marcados (true)
+        Cada check es un interruptor de true/false. Recuperamos lo que el usuario dejo
+        guardado. Si no habia nada, por defecto los dejamos todos marcados true
          */
         configBinding.checkBoxVozChistesConfig.isChecked = sharedFich.getBoolean(nameSharedVozChistes, true)
         configBinding.checkBoxVozDadosConfig.isChecked = sharedFich.getBoolean(nameSharedVozDados, true)
