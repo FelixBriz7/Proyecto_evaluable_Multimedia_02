@@ -36,6 +36,12 @@ class Config_Activity : AppCompatActivity() {
     private val nameSharedFecha = "fecha_nacimiento"
     private val nameSharedTiempo = "tiempo_tirada"
 
+    //Etiquetas de los radios y los checks: cuantos dados quiere y que cosas quiere que se lean en voz alta
+    private val nameSharedDados = "num_dados"
+    private val nameSharedVozChistes = "voz_chistes"
+    private val nameSharedVozDados = "voz_dados"
+    private val nameSharedMostrarNombre = "mostrar_nombre"
+
     /*
     Aquí vamos a guardar la fecha que el usuario elija en el calendario (DatePicker).
     La dejamos vacia ("") porque al principio todavia no ha elegido ninguna,
@@ -106,6 +112,29 @@ class Config_Activity : AppCompatActivity() {
         val tiempoGuardado = sharedFich.getInt(nameSharedTiempo, 2).coerceIn(1, 3)
         configBinding.spinnerTiempoConfig.setSelection(tiempoGuardado - 1)
 
+        /*
+        RADIOBUTTONS
+
+        Los radios estan dentro de un RadioGroup, que es como una caja que solo deja
+        tener marcado uno a la vez. Si habia un numero de dados guardado, marcamos ese radio.
+        Si no habia nada guardado, por defecto marcamos los 3 dados
+         */
+        when (sharedFich.getInt(nameSharedDados, 3)) {
+            1 -> configBinding.radioDados1Config.isChecked = true
+            2 -> configBinding.radioDados2Config.isChecked = true
+            else -> configBinding.radioDados3Config.isChecked = true
+        }
+
+        /*
+        CHECKBOX
+
+        Cada check es un interruptor de true/false. Recuperamos lo que el usuario dejo
+        guardado. Si no habia nada, por defecto los dejamos todos marcados true
+         */
+        configBinding.checkBoxVozChistesConfig.isChecked = sharedFich.getBoolean(nameSharedVozChistes, true)
+        configBinding.checkBoxVozDadosConfig.isChecked = sharedFich.getBoolean(nameSharedVozDados, true)
+        configBinding.checkBoxMostrarNombreConfig.isChecked = sharedFich.getBoolean(nameSharedMostrarNombre, true)
+
         //Cuando el usuario pulsa el boton de la fecha, se abre el calendario
         configBinding.buttonFechaConfig.setOnClickListener {
             mostrarDatePicker()
@@ -159,6 +188,21 @@ class Config_Activity : AppCompatActivity() {
                      */
                     val tiempo = configBinding.spinnerTiempoConfig.selectedItemPosition + 1
 
+                    /*
+                    Aqui miramos cual de los radios esta marcado. checkedRadioButtonId nos dice
+                    el id del radio que esta marcado en ese momento, y segun cual sea, apuntamos 1, 2 o 3 dados
+                     */
+                    val numDados = when (configBinding.radioGroupDadosConfig.checkedRadioButtonId) {
+                        R.id.radio_Dados1_Config -> 1
+                        R.id.radio_Dados2_Config -> 2
+                        else -> 3
+                    }
+
+                    //Y de los checks, isChecked nos dice si esta marcado (true) o no (false)
+                    val vozChistes = configBinding.checkBoxVozChistesConfig.isChecked
+                    val vozDados = configBinding.checkBoxVozDadosConfig.isChecked
+                    val mostrarNombre = configBinding.checkBoxMostrarNombreConfig.isChecked
+
                     // Guardamos en SharedPreferences, es decir apuntamos todo en el cuaderno
                     val editor = sharedFich.edit()
                     editor.putString(nameSharedNombre, nombre)
@@ -166,6 +210,10 @@ class Config_Activity : AppCompatActivity() {
                     editor.putString(nameSharedURL, url)
                     editor.putString(nameSharedFecha, fechaElegida)
                     editor.putInt(nameSharedTiempo, tiempo)
+                    editor.putInt(nameSharedDados, numDados)
+                    editor.putBoolean(nameSharedVozChistes, vozChistes)
+                    editor.putBoolean(nameSharedVozDados, vozDados)
+                    editor.putBoolean(nameSharedMostrarNombre, mostrarNombre)
                     editor.apply()
 
                     //Abrir Main_Activity con Intent y pasar datos con putExtra
@@ -176,6 +224,10 @@ class Config_Activity : AppCompatActivity() {
                     intent.putExtra("extra_url", url)
                     intent.putExtra("extra_fecha", fechaElegida)
                     intent.putExtra("extra_tiempo", tiempo)
+                    intent.putExtra("extra_dados", numDados)
+                    intent.putExtra("extra_voz_chistes", vozChistes)
+                    intent.putExtra("extra_voz_dados", vozDados)
+                    intent.putExtra("extra_mostrar_nombre", mostrarNombre)
                     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     startActivity(intent)
                 }
