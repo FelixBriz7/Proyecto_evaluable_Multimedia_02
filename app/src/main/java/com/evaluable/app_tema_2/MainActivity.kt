@@ -149,9 +149,9 @@ class MainActivity : AppCompatActivity() {
 
         }
 
-        //Estas dos pantallas (Dados y Chistes) todavia no estan hechas, de momento solo avisan
+        //Boton de dados; abre la pantalla de los dados
         mainBinding.buttonMainActivityDados.setOnClickListener {
-            Toast.makeText(this, "La pantalla de Dados todavía no está hecha", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, DadosActivity::class.java))
         }
 
         mainBinding.buttonMainActivityChistes.setOnClickListener {
