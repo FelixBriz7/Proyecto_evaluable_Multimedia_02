@@ -3,14 +3,14 @@ plugins {
 }
 
 android {
-    namespace = "com.evaluable.app_tema_1"
+    namespace = "com.evaluable.app_tema_2"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
         applicationId = "com.evaluable.app_tema_1"
-        minSdk = 22
+        minSdk = 23
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

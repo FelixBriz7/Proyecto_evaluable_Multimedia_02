@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DadosActivity">
+
+    <!-- Fondo -->
+    <ImageView
+        android:id="@+id/imageView_dados_fondo"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="Fondo de la aplicación"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/fondo_principal_estatico" />
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/textView_dados_titulo"
+        android:layout_width="240dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/bg_titulo_glass"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:letterSpacing="0.25"
+        android:shadowColor="#80000000"
+        android:shadowDx="0"
+        android:shadowDy="3"
+        android:shadowRadius="8"
+        android:text="DADOS"
+        android:textColor="#E8E8E8"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Zona central: cubilete, dados y resultado, centrados entre el título y el botón Volver -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@+id/button_dados_volver"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView_dados_titulo">
+
+        <!-- Cubilete: al pulsarlo se tiran los dados -->
+        <ImageView
+            android:id="@+id/imageView_dados_cubilete"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:background="@drawable/bg_boton_menu_glass"
+            android:contentDescription="Cubilete: pulsa para tirar los dados"
+            android:padding="22dp"
+            android:src="@drawable/ic_cubilete" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:shadowColor="#CC000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6"
+            android:text="Toca el cubilete para tirar"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Los dados (los que sobran se ocultan según lo que elijas en Ajustes) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imageView_dados_dado1"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Dado 1"
+                android:src="@drawable/dado_1" />
+
+            <ImageView
+                android:id="@+id/imageView_dados_dado2"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Dado 2"
+                android:src="@drawable/dado_1" />
+
+            <ImageView
+                android:id="@+id/imageView_dados_dado3"
+                android:layout_width="90dp"
+                android:layout_height="90dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Dado 3"
+                android:src="@drawable/dado_1" />
+        </LinearLayout>
+
+        <!-- Resultado: está invisible hasta que acaba la tirada -->
+        <TextView
+            android:id="@+id/textView_dados_resultado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_titulo_glass"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingStart="40dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="40dp"
+            android:paddingBottom="10dp"
+            android:shadowColor="#80000000"
+            android:shadowDx="0"
+            android:shadowDy="3"
+            android:shadowRadius="8"
+            android:text="Total: 0"
+            android:textColor="#E8E8E8"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:visibility="invisible" />
+    </LinearLayout>
+
+    <!-- Volver a la pantalla principal -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/button_dados_volver"
+        style="@style/BotonConfig"
+        android:layout_width="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:text="Volver"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
