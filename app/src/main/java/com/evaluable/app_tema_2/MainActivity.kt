@@ -154,8 +154,9 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, DadosActivity::class.java))
         }
 
+        //Boton de chistes; abre la pantalla de los chistes
         mainBinding.buttonMainActivityChistes.setOnClickListener {
-            Toast.makeText(this, "La pantalla de Chistes todavía no está hecha", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ChistesActivity::class.java))
         }
 
     }

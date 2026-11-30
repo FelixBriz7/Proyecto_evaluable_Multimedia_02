@@ -98,7 +98,7 @@ class DadosActivity : AppCompatActivity() {
     }
 
     /*
-    TTS (TextToSpeech)
+    TextToSpeech
 
     Preparamos al "locutor". Cuando Android termina de arrancarlo nos avisa, y si no ha dado error
     le ponemos el idioma del movil (Locale.getDefault()), que en tu caso sera español
@@ -107,7 +107,8 @@ class DadosActivity : AppCompatActivity() {
     private fun configurarTextToSpeech() {
         textToSpeech = TextToSpeech(applicationContext, TextToSpeech.OnInitListener {
             if (it != TextToSpeech.ERROR) {
-                textToSpeech.language = Locale.getDefault()
+                //Forzamos el idioma a español de España, para que lea siempre en español aunque el movil este en otro idioma
+                textToSpeech.language = Locale.forLanguageTag("es-ES")
             }
         })
     }
@@ -187,7 +188,7 @@ class DadosActivity : AppCompatActivity() {
     }
 
     /*
-    Al cerrar la pantalla limpiamos todo: paramos los trabajos que queden pendientes,
+    Al cerrar la pantalla limpiamos todo, paramos los trabajos que queden pendientes,
     quitamos los mensajes del handler y apagamos el locutor, para que no quede nada funcionando por detras
      */
 
